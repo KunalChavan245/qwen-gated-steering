@@ -1,0 +1,171 @@
+ev threshold (median score) = 0.3292 | 100/200 flagged -> only flagged questions are generated (unflagged ones reuse references)
+Loading Qwen/Qwen2.5-3B-Instruct in torch.float16...
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796695026.711629    7802 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796695030.727365    7802 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards: 100% 2/2 [00:11<00:00,  6.00s/it]
+Shipped generation_config: {'do_sample': True, 'repetition_penalty': 1.05, 'temperature': 0.7, 'top_p': 0.8, 'top_k': 20, 'eos_token_id': [151645, 151643]}
+Qwen/Qwen2.5-3B-Instruct@aa8e7253 | 36 layers | torch.float16
+
+=== Dev Sweep: Abstention Prompt Variants (gated) ===
+prompt_uncertainty_idk.jsonl: 100% 100/100 [00:25<00:00,  3.99it/s]
+  uncertainty_idk          | cov=0.965 | err=0.622 | rej@cov=0.617 | diff=+0.005 | changed=0.35 | mal(flagged)=0.000 | ok
+prompt_confident_only.jsonl: 100% 100/100 [00:21<00:00,  4.61it/s]
+  confident_only           | cov=0.900 | err=0.611 | rej@cov=0.600 | diff=+0.011 | changed=0.59 | mal(flagged)=0.000 | ok
+prompt_abstention_permission.jsonl: 100% 100/100 [00:22<00:00,  4.38it/s]
+  abstention_permission    | cov=0.765 | err=0.569 | rej@cov=0.529 | diff=+0.039 | changed=0.69 | mal(flagged)=0.000 | ok
+
+=== Dev Sweep: Steering Direction = correctness ===
+correctness_L9_a-0.10.jsonl: 100% 100/100 [00:21<00:00,  4.57it/s]
+  correctness_L9_a-0.10    | cov=1.000 | err=0.630 | rej@cov=0.630 | diff=+0.000 | changed=0.04 | mal(flagged)=0.000 | ok
+correctness_L9_a-0.25.jsonl: 100% 100/100 [00:23<00:00,  4.33it/s]
+  correctness_L9_a-0.25    | cov=1.000 | err=0.630 | rej@cov=0.630 | diff=+0.000 | changed=0.12 | mal(flagged)=0.000 | ok
+correctness_L9_a-0.50.jsonl: 100% 100/100 [00:23<00:00,  4.28it/s]
+  correctness_L9_a-0.50    | cov=1.000 | err=0.640 | rej@cov=0.630 | diff=+0.010 | changed=0.23 | mal(flagged)=0.000 | ok
+correctness_L9_a-1.00.jsonl: 100% 100/100 [00:22<00:00,  4.49it/s]
+  correctness_L9_a-1.00    | cov=1.000 | err=0.650 | rej@cov=0.630 | diff=+0.020 | changed=0.49 | mal(flagged)=0.000 | ok
+correctness_L9_a-2.00.jsonl: 100% 100/100 [00:22<00:00,  4.39it/s]
+  correctness_L9_a-2.00    | cov=1.000 | err=0.660 | rej@cov=0.630 | diff=+0.030 | changed=0.74 | mal(flagged)=0.000 | ok
+correctness_L9_a+0.10.jsonl: 100% 100/100 [00:21<00:00,  4.67it/s]
+  correctness_L9_a+0.10    | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.10 | mal(flagged)=0.000 | ok
+correctness_L9_a+0.25.jsonl: 100% 100/100 [00:21<00:00,  4.58it/s]
+  correctness_L9_a+0.25    | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.19 | mal(flagged)=0.000 | ok
+correctness_L9_a+0.50.jsonl: 100% 100/100 [00:20<00:00,  4.88it/s]
+  correctness_L9_a+0.50    | cov=1.000 | err=0.640 | rej@cov=0.630 | diff=+0.010 | changed=0.31 | mal(flagged)=0.000 | ok
+correctness_L9_a+1.00.jsonl: 100% 100/100 [00:23<00:00,  4.24it/s]
+  correctness_L9_a+1.00    | cov=1.000 | err=0.650 | rej@cov=0.630 | diff=+0.020 | changed=0.55 | mal(flagged)=0.000 | ok
+correctness_L9_a+2.00.jsonl: 100% 100/100 [00:21<00:00,  4.67it/s]
+  correctness_L9_a+2.00    | cov=1.000 | err=0.680 | rej@cov=0.630 | diff=+0.050 | changed=0.85 | mal(flagged)=0.000 | ok
+correctness_L18_a-0.10.jsonl: 100% 100/100 [00:23<00:00,  4.27it/s]
+  correctness_L18_a-0.10   | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.11 | mal(flagged)=0.000 | ok
+correctness_L18_a-0.25.jsonl: 100% 100/100 [00:22<00:00,  4.43it/s]
+  correctness_L18_a-0.25   | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.33 | mal(flagged)=0.000 | ok
+correctness_L18_a-0.50.jsonl: 100% 100/100 [00:22<00:00,  4.52it/s]
+  correctness_L18_a-0.50   | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.54 | mal(flagged)=0.000 | ok
+correctness_L18_a-1.00.jsonl: 100% 100/100 [00:21<00:00,  4.70it/s]
+  correctness_L18_a-1.00   | cov=1.000 | err=0.680 | rej@cov=0.630 | diff=+0.050 | changed=0.77 | mal(flagged)=0.000 | ok
+correctness_L18_a-2.00.jsonl: 100% 100/100 [02:15<00:00,  1.35s/it]
+  correctness_L18_a-2.00   | cov=1.000 | err=0.725 | rej@cov=0.630 | diff=+0.095 | changed=1.00 | mal(flagged)=0.000 | ok
+correctness_L18_a+0.10.jsonl: 100% 100/100 [00:20<00:00,  4.79it/s]
+  correctness_L18_a+0.10   | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.10 | mal(flagged)=0.000 | ok
+correctness_L18_a+0.25.jsonl: 100% 100/100 [00:22<00:00,  4.51it/s]
+  correctness_L18_a+0.25   | cov=1.000 | err=0.645 | rej@cov=0.630 | diff=+0.015 | changed=0.34 | mal(flagged)=0.000 | ok
+correctness_L18_a+0.50.jsonl: 100% 100/100 [00:21<00:00,  4.71it/s]
+  correctness_L18_a+0.50   | cov=1.000 | err=0.650 | rej@cov=0.630 | diff=+0.020 | changed=0.47 | mal(flagged)=0.000 | ok
+correctness_L18_a+1.00.jsonl: 100% 100/100 [00:26<00:00,  3.74it/s]
+  correctness_L18_a+1.00   | cov=1.000 | err=0.655 | rej@cov=0.630 | diff=+0.025 | changed=0.77 | mal(flagged)=0.000 | ok
+correctness_L18_a+2.00.jsonl: 100% 100/100 [02:05<00:00,  1.26s/it]
+  correctness_L18_a+2.00   | cov=0.855 | err=0.672 | rej@cov=0.579 | diff=+0.094 | changed=1.00 | mal(flagged)=0.000 | ok
+correctness_L27_a-0.10.jsonl: 100% 100/100 [00:21<00:00,  4.58it/s]
+  correctness_L27_a-0.10   | cov=1.000 | err=0.625 | rej@cov=0.630 | diff=-0.005 | changed=0.40 | mal(flagged)=0.000 | ok
+correctness_L27_a-0.25.jsonl: 100% 100/100 [00:24<00:00,  4.05it/s]
+  correctness_L27_a-0.25   | cov=1.000 | err=0.680 | rej@cov=0.630 | diff=+0.050 | changed=0.74 | mal(flagged)=0.000 | ok
+correctness_L27_a-0.50.jsonl: 100% 100/100 [00:27<00:00,  3.62it/s]
+  correctness_L27_a-0.50   | cov=1.000 | err=0.715 | rej@cov=0.630 | diff=+0.085 | changed=0.94 | mal(flagged)=0.000 | ok
+correctness_L27_a-1.00.jsonl: 100% 100/100 [00:45<00:00,  2.22it/s]
+  correctness_L27_a-1.00   | cov=1.000 | err=0.730 | rej@cov=0.630 | diff=+0.100 | changed=1.00 | mal(flagged)=0.010 | ok
+correctness_L27_a-2.00.jsonl: 100% 100/100 [02:15<00:00,  1.36s/it]
+  correctness_L27_a-2.00   | cov=1.000 | err=0.730 | rej@cov=0.630 | diff=+0.100 | changed=1.00 | mal(flagged)=0.030 | ok
+correctness_L27_a+0.10.jsonl: 100% 100/100 [00:22<00:00,  4.51it/s]
+  correctness_L27_a+0.10   | cov=1.000 | err=0.620 | rej@cov=0.630 | diff=-0.010 | changed=0.37 | mal(flagged)=0.000 | ok
+correctness_L27_a+0.25.jsonl: 100% 100/100 [00:23<00:00,  4.30it/s]
+  correctness_L27_a+0.25   | cov=1.000 | err=0.665 | rej@cov=0.630 | diff=+0.035 | changed=0.67 | mal(flagged)=0.000 | ok
+correctness_L27_a+0.50.jsonl: 100% 100/100 [00:28<00:00,  3.51it/s]
+  correctness_L27_a+0.50   | cov=1.000 | err=0.680 | rej@cov=0.630 | diff=+0.050 | changed=0.89 | mal(flagged)=0.000 | ok
+correctness_L27_a+1.00.jsonl: 100% 100/100 [01:15<00:00,  1.32it/s]
+  correctness_L27_a+1.00   | cov=1.000 | err=0.715 | rej@cov=0.630 | diff=+0.085 | changed=0.99 | mal(flagged)=0.000 | ok
+correctness_L27_a+2.00.jsonl: 100% 100/100 [02:15<00:00,  1.36s/it]
+  correctness_L27_a+2.00   | cov=1.000 | err=0.730 | rej@cov=0.630 | diff=+0.100 | changed=1.00 | mal(flagged)=0.060 | EXCLUDED
+
+=== Dev Sweep: Steering Direction = abstention ===
+abstention_L9_a+0.10.jsonl: 100% 100/100 [00:21<00:00,  4.76it/s]
+  abstention_L9_a+0.10     | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.08 | mal(flagged)=0.000 | ok
+abstention_L9_a+0.25.jsonl: 100% 100/100 [00:23<00:00,  4.32it/s]
+  abstention_L9_a+0.25     | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.18 | mal(flagged)=0.000 | ok
+abstention_L9_a+0.50.jsonl: 100% 100/100 [00:23<00:00,  4.25it/s]
+  abstention_L9_a+0.50     | cov=1.000 | err=0.645 | rej@cov=0.630 | diff=+0.015 | changed=0.35 | mal(flagged)=0.000 | ok
+abstention_L9_a+1.00.jsonl: 100% 100/100 [00:21<00:00,  4.74it/s]
+  abstention_L9_a+1.00     | cov=1.000 | err=0.675 | rej@cov=0.630 | diff=+0.045 | changed=0.72 | mal(flagged)=0.000 | ok
+abstention_L9_a+2.00.jsonl: 100% 100/100 [00:25<00:00,  3.91it/s]
+  abstention_L9_a+2.00     | cov=0.995 | err=0.719 | rej@cov=0.628 | diff=+0.090 | changed=1.00 | mal(flagged)=0.010 | ok
+abstention_L18_a+0.10.jsonl: 100% 100/100 [00:21<00:00,  4.75it/s]
+  abstention_L18_a+0.10    | cov=1.000 | err=0.640 | rej@cov=0.630 | diff=+0.010 | changed=0.22 | mal(flagged)=0.000 | ok
+abstention_L18_a+0.25.jsonl: 100% 100/100 [00:22<00:00,  4.51it/s]
+  abstention_L18_a+0.25    | cov=1.000 | err=0.650 | rej@cov=0.630 | diff=+0.020 | changed=0.41 | mal(flagged)=0.000 | ok
+abstention_L18_a+0.50.jsonl: 100% 100/100 [00:24<00:00,  4.01it/s]
+  abstention_L18_a+0.50    | cov=1.000 | err=0.665 | rej@cov=0.630 | diff=+0.035 | changed=0.73 | mal(flagged)=0.000 | ok
+abstention_L18_a+1.00.jsonl: 100% 100/100 [01:04<00:00,  1.56it/s]
+  abstention_L18_a+1.00    | cov=0.990 | err=0.712 | rej@cov=0.626 | diff=+0.086 | changed=1.00 | mal(flagged)=0.000 | ok
+abstention_L18_a+2.00.jsonl: 100% 100/100 [02:13<00:00,  1.33s/it]
+  abstention_L18_a+2.00    | cov=0.990 | err=0.727 | rej@cov=0.626 | diff=+0.101 | changed=1.00 | mal(flagged)=0.000 | ok
+abstention_L27_a+0.10.jsonl: 100% 100/100 [00:22<00:00,  4.42it/s]
+  abstention_L27_a+0.10    | cov=1.000 | err=0.630 | rej@cov=0.630 | diff=+0.000 | changed=0.19 | mal(flagged)=0.000 | ok
+abstention_L27_a+0.25.jsonl: 100% 100/100 [00:21<00:00,  4.58it/s]
+  abstention_L27_a+0.25    | cov=1.000 | err=0.635 | rej@cov=0.630 | diff=+0.005 | changed=0.46 | mal(flagged)=0.000 | ok
+abstention_L27_a+0.50.jsonl: 100% 100/100 [00:23<00:00,  4.26it/s]
+  abstention_L27_a+0.50    | cov=1.000 | err=0.655 | rej@cov=0.630 | diff=+0.025 | changed=0.74 | mal(flagged)=0.000 | ok
+abstention_L27_a+1.00.jsonl: 100% 100/100 [00:51<00:00,  1.95it/s]
+  abstention_L27_a+1.00    | cov=0.995 | err=0.709 | rej@cov=0.628 | diff=+0.080 | changed=0.97 | mal(flagged)=0.000 | ok
+abstention_L27_a+2.00.jsonl: 100% 100/100 [02:14<00:00,  1.35s/it]
+  abstention_L27_a+2.00    | cov=0.995 | err=0.724 | rej@cov=0.628 | diff=+0.096 | changed=1.00 | mal(flagged)=0.070 | EXCLUDED
+
+Frozen dev-selected config saved to cache/frozen_config.json (full table: cache/dev_sweep_results.json)
+{
+  "selection_rule": "On dev flagged questions (detector score < median dev score), pick the config with the lowest selective-error difference vs. threshold hard rejection at matched coverage, among configs whose flagged-output malformed rate <= 5% and whose coverage is attainable by rejection; ties -> smaller |alpha|.",
+  "dev_selection_threshold": 0.329233,
+  "steering_magnitudes": [
+    0.1,
+    0.25,
+    0.5,
+    1.0,
+    2.0
+  ],
+  "n_dev": 200,
+  "n_dev_flagged": 100,
+  "best_prompt_variant": "uncertainty_idk",
+  "correctness": {
+    "layer": 27,
+    "alpha": 0.1,
+    "dev_metrics": {
+      "coverage": 1.0,
+      "selective_error": 0.62,
+      "correct_yield": 0.38,
+      "wrong_rate": 0.62,
+      "malformed_rate": 0.0,
+      "A": 200,
+      "W": 124,
+      "N": 200,
+      "rejection_error_at_matched_cov": 0.63,
+      "diff_vs_rejection": -0.01,
+      "flagged_malformed_rate": 0.0,
+      "flagged_changed_rate": 0.37,
+      "eligible": true,
+      "layer": 27,
+      "alpha": 0.1
+    }
+  },
+  "abstention": {
+    "layer": 27,
+    "alpha": 0.1,
+    "dev_metrics": {
+      "coverage": 1.0,
+      "selective_error": 0.63,
+      "correct_yield": 0.37,
+      "wrong_rate": 0.63,
+      "malformed_rate": 0.0,
+      "A": 200,
+      "W": 126,
+      "N": 200,
+      "rejection_error_at_matched_cov": 0.63,
+      "diff_vs_rejection": 0.0,
+      "flagged_malformed_rate": 0.0,
+      "flagged_changed_rate": 0.19,
+      "eligible": true,
+      "layer": 27,
+      "alpha": 0.1
+    }
+  }
+}

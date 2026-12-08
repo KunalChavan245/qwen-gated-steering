@@ -4,6 +4,61 @@ This repository implements a controlled comparison of detector-gated activation 
 
 All GPU steps checkpoint to disk, so an interrupted Google Colab session resumes where it stopped. Cached outputs are checked before reuse: a run on a different GPU/dtype, a changed data split, or changed steering vectors/config is refused or moved aside instead of being mixed in.
 
+## Results (Qwen2.5-3B-Instruct, TriviaQA test, N = 1,000)
+
+**Conclusion.** The correctness detector works: rejecting its flagged questions cuts selective error from 69.9% to 49.0%. Gated activation steering does not: neither the correctness direction nor the abstention direction makes the model abstain at any tested strength (0.1-2.0 x residual norm, layers 9/18/27). The steered policies stay at full coverage and are statistically indistinguishable from doing nothing. Abstention prompting helps only marginally. On this model, a detector plus a fixed "I don't know" beats steering.
+
+### RQ1: error at matched coverage
+
+Operating threshold = median dev detector score (0.284); 526 / 1,000 test questions flagged. Differences are policy error minus hard-rejection error at the same coverage, with 2,000-resample paired bootstrap 95% CIs.
+
+| Policy | Coverage | Selective error | Correct yield | Diff. vs rejection [95% CI] |
+| :--- | ---: | ---: | ---: | :--- |
+| P1 Unsteered | 1.000 | 0.699 | 0.301 | - |
+| P2 Global abstain prompt (`uncertainty_idk`) | 0.963 | 0.680 | 0.308 | - |
+| P3 Hard rejection | 0.474 | **0.490** | 0.242 | - |
+| P4 Gated prompting | 0.971 | 0.689 | 0.302 | -0.002 [-0.009, +0.006] |
+| P5 Gated correctness steering (L9, alpha = -1.0) | 1.000 | 0.698 | 0.302 | -0.001 [-0.010, +0.008] |
+| P6 Gated abstention steering (L18, alpha = +0.1) | 1.000 | 0.699 | 0.301 | 0.000 [-0.006, +0.006] |
+| Control: matched-norm random vector (L18, alpha = +0.1) | 1.000 | 0.698 | 0.302 | -0.001 [-0.003, 0.000] |
+
+P4-P6 tie with rejection only because they stay at (near) full coverage, where matched rejection means rejecting nothing. They offer no new error-coverage trade-off ([Fig. 1](results/fig1_error_coverage.png)).
+
+### RQ2: when the detector is wrong
+
+Of the 526 flagged questions, 59 (11%) were answered correctly by the unsteered model (natural false alarms) and 467 were wrong.
+
+| Policy | False alarms (n = 59): retained / abstained / changed to wrong | Flagged wrong (n = 467): abstained / fixed / still wrong |
+| :--- | :--- | :--- |
+| Hard rejection | 0% / 100% / 0% | 100% / 0% / 0% |
+| Gated prompting | 88.1% / 0% / 11.9% | 6.2% / 1.7% / 92.1% |
+| Correctness steering | 81.4% / 0% / 18.6% | 0% / 2.6% / 97.4% |
+| Abstention steering | 91.5% / 0% / 8.5% | 0% / 1.1% / 98.9% |
+| Random vector | 100% / 0% / 0% | 0% / 0.2% / 99.8% |
+
+Steering keeps most wrongly flagged correct answers only because it barely changes outputs; it lets 97-99% of flagged wrong answers through. Injected false alarms give the same picture: at 20% (n = 48), correct answers retained are 0% (rejection), 93.8% (prompting), 87.5% (correctness steering), 93.8% (abstention steering) and 100% (random vector). Wilson 95% intervals are in `results/evaluation_summary.json` ([Fig. 2](results/fig2_false_alarms.png), [Fig. 3](results/fig3_synthetic_false_alarms.png)).
+
+### RQ3: the two directions
+
+- Correctness and abstention directions are essentially orthogonal: cosine -0.012 / +0.004 / +0.050 at layers 9 / 18 / 27.
+- Mean-over-completion extraction is consistent across four IDK paraphrases (agreement with the combined direction 0.77-0.90); first-token extraction is not (0.36-0.76) because it mostly encodes which word starts the target. The full run uses mean extraction.
+- The abstention direction never made the model abstain meaningfully on the pilot sweep with either extraction: at most 6 abstentions per 100 flagged questions, and only at alpha >= 1.0, where sampled outputs were already largely incoherent ([pilot logs](results/pilot/)).
+- Correctness steering is the more damaging direction: it turns 18.6% of falsely flagged correct answers wrong versus 8.5% for abstention steering.
+
+### Notes and limitations
+
+- Unsteered accuracy is 30.1% on test versus 36.5% (fit) and 37.4% (dev). Every policy is compared on the same test questions, so the comparison is unaffected.
+- The random-vector control runs at P6's alpha (0.1), so it tests only a small push.
+- About 3% of TriviaQA answers are multi-part strings and about 1% of questions are time-sensitive; strict alias matching marks some valid paraphrases wrong (e.g. "10" vs "TEN (10m)"). This affects all policies alike. The 150-output blind human audit (`results/human_audit_reviewer.csv`) is pending; its answer key stays local until both reviewers finish.
+- Output length on flagged questions is 2.3-2.5 words for every policy, so containment grading does not favor any policy.
+- The poster in `docs/poster_earlier_run.pdf` reports an earlier run with different settings (strengths 0-0.20 chosen by utility, where alpha = 0 was selected, so steering was a no-op; balanced-accuracy threshold; 24-token cap; exact-match grading). Its conclusions agree with this run; this run additionally tests nonzero strengths.
+
+### Repository contents for this run
+
+- `results/`: evaluation summary, error-coverage curves table, three figures, blind audit and ambiguous-review files, pilot logs.
+- `data/`: the exact fit / dev / test splits used (TriviaQA `unfiltered.nocontext`, pinned revision) and `split_stats.json`.
+- `docs/`: project proposal and the poster from the earlier run.
+
 ---
 
 ## Project Structure
@@ -22,9 +77,10 @@ qwen-gated-steering/
 ├── test_metrics.py           # Unit tests for metrics.py
 ├── run_policies.py           # Dev sweep (selection on the primary endpoint) and frozen test-set policies
 ├── evaluate.py               # RQ1/RQ2 results, curves table, blind audit files, figures (CPU)
-├── data/                     # Generated splits
+├── data/                     # Fit/dev/test splits used for the reported run
 ├── cache/                    # References, states, detector, vectors, sweep and test outputs, manifest
-└── results/                  # Evaluation summary, curves CSV, audit CSVs, figures
+├── results/                  # Evaluation summary, curves CSV, audit CSVs, figures, pilot logs
+└── docs/                     # Proposal and poster (earlier run)
 ```
 
 ### File Descriptions

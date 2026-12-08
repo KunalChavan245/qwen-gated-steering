@@ -1,0 +1,83 @@
+Loading Qwen/Qwen2.5-3B-Instruct in torch.float16...
+tokenizer_config.json: 7.30kB [00:00, 2.67MB/s]
+vocab.json: 2.78MB [00:00, 57.3MB/s]
+merges.txt: 1.67MB [00:00, 107MB/s]
+tokenizer.json: 7.03MB [00:00, 133MB/s]
+config.json: 100% 661/661 [00:00<00:00, 4.38MB/s]
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796694525.103180    5458 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796694528.468823    5458 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+model.safetensors.index.json: 35.6kB [00:00, 112MB/s]
+Fetching 2 files:   0% 0/2 [00:00<?, ?it/s]
+model-00001-of-00002.safetensors:   0% 0.00/3.97G [00:00<?, ?B/s]
+
+model-00002-of-00002.safetensors:   0% 0.00/2.20G [00:00<?, ?B/s]
+
+model-00002-of-00002.safetensors:   2% 45.1M/2.20G [00:00<00:37, 58.2MB/s]
+model-00001-of-00002.safetensors:   0% 20.3k/3.97G [00:01<55:42:52, 19.8kB/s]
+
+model-00002-of-00002.safetensors:   4% 90.8M/2.20G [00:01<00:28, 74.1MB/s]
+
+model-00002-of-00002.safetensors:  12% 256M/2.20G [00:02<00:19, 98.3MB/s] 
+model-00001-of-00002.safetensors:   3% 134M/3.97G [00:04<02:00, 31.7MB/s]    
+
+model-00002-of-00002.safetensors:  19% 426M/2.20G [00:05<00:21, 84.1MB/s]
+model-00001-of-00002.safetensors:   7% 268M/3.97G [00:05<01:00, 61.5MB/s]
+model-00001-of-00002.safetensors:   8% 335M/3.97G [00:08<01:34, 38.4MB/s]
+
+model-00002-of-00002.safetensors:  36% 797M/2.20G [00:08<00:14, 96.0MB/s]
+model-00001-of-00002.safetensors:  18% 707M/3.97G [00:12<00:49, 65.7MB/s]
+
+model-00002-of-00002.safetensors:  51% 1.11G/2.20G [00:12<00:12, 88.8MB/s]
+
+model-00002-of-00002.safetensors:  58% 1.28G/2.20G [00:14<00:10, 86.9MB/s]
+model-00001-of-00002.safetensors:  27% 1.07G/3.97G [00:16<00:39, 73.8MB/s]
+
+model-00002-of-00002.safetensors:  62% 1.36G/2.20G [00:16<00:11, 72.9MB/s]
+
+model-00002-of-00002.safetensors:  77% 1.70G/2.20G [00:24<00:09, 54.4MB/s]
+model-00001-of-00002.safetensors:  35% 1.38G/3.97G [00:26<00:50, 51.2MB/s]
+
+model-00002-of-00002.safetensors:  89% 1.97G/2.20G [00:28<00:04, 58.2MB/s]
+
+model-00002-of-00002.safetensors:  93% 2.05G/2.20G [00:29<00:02, 63.4MB/s]
+model-00001-of-00002.safetensors:  43% 1.70G/3.97G [00:29<00:38, 59.6MB/s]
+
+model-00002-of-00002.safetensors:  95% 2.10G/2.20G [00:30<00:01, 62.1MB/s]
+
+model-00002-of-00002.safetensors: 100% 2.20G/2.20G [00:33<00:00, 65.5MB/s]
+
+model-00001-of-00002.safetensors:  54% 2.14G/3.97G [00:33<00:24, 73.7MB/s]
+model-00001-of-00002.safetensors:  62% 2.46G/3.97G [00:35<00:16, 93.3MB/s]
+model-00001-of-00002.safetensors:  70% 2.78G/3.97G [00:36<00:10, 115MB/s] 
+model-00001-of-00002.safetensors:  74% 2.92G/3.97G [00:36<00:08, 127MB/s]
+model-00001-of-00002.safetensors:  77% 3.05G/3.97G [00:37<00:06, 134MB/s]
+model-00001-of-00002.safetensors:  81% 3.20G/3.97G [00:39<00:06, 118MB/s]
+model-00001-of-00002.safetensors:  82% 3.25G/3.97G [00:39<00:05, 124MB/s]
+model-00001-of-00002.safetensors:  85% 3.39G/3.97G [00:40<00:03, 145MB/s]
+model-00001-of-00002.safetensors:  89% 3.52G/3.97G [00:40<00:02, 167MB/s]
+model-00001-of-00002.safetensors:  92% 3.66G/3.97G [00:40<00:01, 209MB/s]
+model-00001-of-00002.safetensors: 100% 3.97G/3.97G [00:42<00:00, 94.5MB/s]
+Fetching 2 files: 100% 2/2 [00:42<00:00, 21.13s/it]
+Loading checkpoint shards: 100% 2/2 [00:23<00:00, 11.65s/it]
+generation_config.json: 100% 242/242 [00:00<00:00, 1.61MB/s]
+Shipped generation_config: {'do_sample': True, 'repetition_penalty': 1.05, 'temperature': 0.7, 'top_p': 0.8, 'top_k': 20, 'eos_token_id': [151645, 151643]}
+Wrote run manifest to cache/manifest.json: {'model_id': 'Qwen/Qwen2.5-3B-Instruct', 'model_revision': 'aa8e72537993ba99e69dfaafa59ed015b17504d1', 'dtype': 'float16', 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130', 'transformers': '4.57.6', 'attn_implementation': 'sdpa', 'decoding': {'do_sample': False, 'repetition_penalty': 1.0, 'max_new_tokens': 32, 'eos_token_id': [151645, 151643]}}
+Qwen/Qwen2.5-3B-Instruct@aa8e7253 | 36 layers | torch.float16
+Generating fit: 100% 200/200 [00:53<00:00,  3.77it/s]
+[fit] Done (200 total) | Class counts: {'incorrect': 122, 'correct': 78} | ambiguous: 0
+Loading Qwen/Qwen2.5-3B-Instruct in torch.float16...
+`torch_dtype` is deprecated! Use `dtype` instead!
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796694661.811331    6174 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796694665.544690    6174 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+Loading checkpoint shards: 100% 2/2 [00:16<00:00,  8.01s/it]
+Shipped generation_config: {'do_sample': True, 'repetition_penalty': 1.05, 'temperature': 0.7, 'top_p': 0.8, 'top_k': 20, 'eos_token_id': [151645, 151643]}
+Qwen/Qwen2.5-3B-Instruct@aa8e7253 | 36 layers | torch.float16
+Generating dev: 100% 200/200 [00:55<00:00,  3.61it/s]
+[dev] Done (200 total) | Class counts: {'correct': 74, 'incorrect': 126} | ambiguous: 0
